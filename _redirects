@@ -1,1 +1,4 @@
+/contact https://twistedgenius.squarespace.com/contact 302
+/shop https://twistedgenius.squarespace.com/shop 302
+/shop/* https://twistedgenius.squarespace.com/shop/:splat 302
 /* /index.html 200
