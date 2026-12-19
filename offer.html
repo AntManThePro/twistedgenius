@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050508'/%3E%3Cpath d='M14 14h36v8H38v28h-9V22H14z' fill='%23ffcc00'/%3E%3Ccircle cx='47' cy='47' r='7' fill='none' stroke='%23e0218a' stroke-width='5'/%3E%3C/svg%3E" />
+<title>Make an Offer — TwistedGenius.art</title>
+<meta name="description" content="Make a private offer on a one-of-one TwistedGenius piece. Nothing is sold until both sides agree in writing." />
+<style>
+:root{--void:#050508;--cream:#f3ead8;--magenta:#e0218a;--turquoise:#19c2b8;--gold:#ffcc00;--text:#eef0f6;--muted:#aab4c8;--slate:#43536b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:680px;margin:0 auto;padding:1.25rem 1rem 3rem}
+.wordmark{color:var(--cream);text-decoration:none;font-size:1.5rem;font-weight:800;letter-spacing:.02em}
+.wordmark b{color:var(--magenta)}
+h1{font-size:2rem;line-height:1.15;margin:1.5rem 0 .5rem}
+.lede{color:var(--muted);margin:0 0 1.5rem}
+.piece-box{border:1px solid var(--slate);border-radius:8px;padding:1rem;margin-bottom:1.25rem;background:#0d1120}
+.piece-box .name{font-size:1.25rem;font-weight:750;color:var(--cream)}
+.piece-box .list{color:var(--gold);font-weight:700;margin-top:.25rem}
+label{display:block;font-weight:650;margin:1rem 0 .35rem}
+input,select,textarea{width:100%;padding:.8rem;border-radius:6px;border:1px solid var(--slate);background:#0d1120;color:var(--text);font:inherit;min-height:3rem}
+textarea{min-height:7rem;resize:vertical}
+.hint{color:var(--muted);font-size:.9rem;margin-top:.35rem}
+.nudge{display:none;border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:.7rem .9rem;margin-top:.75rem;font-size:.95rem}
+button{width:100%;margin-top:1.5rem;background:var(--magenta);color:#fff;border:0;border-radius:6px;padding:1rem;font:inherit;font-weight:800;font-size:1.05rem;min-height:3.25rem;cursor:pointer}
+button:hover{background:#c21875}
+.back{display:inline-block;margin-top:1.25rem;color:var(--turquoise)}
+.fine{color:#77839b;font-size:.78rem;margin-top:2rem}
+.hidden{display:none}
+#egg{color:var(--gold);font-weight:700;min-height:1.5rem}
+</style>
+</head>
+<body>
+<main>
+  <a class="wordmark" id="wordmark" href="/">Twisted<b>Genius</b></a>
+  <h1>Make an offer</h1>
+  <p class="lede">Every piece is one-of-one. Offers are private — nobody else sees yours. Nothing is sold, and no money moves, until both sides agree in writing.</p>
+
+  <div class="piece-box" id="pieceBox">
+    <div class="name" id="pieceName">Pick a piece below</div>
+    <div class="list" id="pieceList"></div>
+  </div>
+
+  <form name="make-offer" method="POST" action="/offer-thanks" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="make-offer" />
+    <p class="hidden"><label>Leave this empty <input name="bot-field" /></label></p>
+
+    <label for="piece">Piece</label>
+    <select id="piece" name="piece" required>
+      <option value="">Choose a piece…</option>
+      <option value="Dragon Claw to Arms" data-key="dragon-claw-to-arms" data-price="1500">Dragon Claw to Arms — $1,500.00</option>
+      <option value="Majesty of Cobalt" data-key="majesty-of-cobalt" data-price="1750">Majesty of Cobalt — $1,750.00</option>
+      <option value="Alter-Of-Machine" data-key="alter-of-machine" data-price="475">Alter-Of-Machine — $475.00</option>
+      <option value="Original Mixed-Media Artifact (Title Forthcoming)" data-key="original-mixed-media-artifact" data-price="80000">Original Mixed-Media Artifact (Title Forthcoming) — $80,000.00</option>
+      <option value="The Noble Chairman" data-key="the-noble-chairman" data-price="22550">The Noble Chairman — $22,550.00</option>
+      <option value="The Fourfold Court" data-key="the-fourfold-court" data-price="1000">The Fourfold Court — $1,000.00</option>
+      <option value="The Azure Capstone" data-key="the-azure-capstone" data-price="8995">The Azure Capstone — $8,995.00</option>
+      <option value="Steel Art Customs" data-key="steel-art-customs" data-price="675">Steel Art Customs — $675.00</option>
+      <option value="Creative Birdhouses" data-key="creative-birdhouses" data-price="100">Creative Birdhouses — $100.00</option>
+      <option value="Artifact Awaiting a Name" data-key="artifact-awaiting-a-name" data-price="0">Artifact Awaiting a Name — make an offer</option>
+      <option value="Commission / something else" data-key="commission" data-price="0">Commission / something else</option>
+    </select>
+
+    <label for="offer">Your offer (USD)</label>
+    <input id="offer" name="offer_usd" type="number" inputmode="decimal" min="1" step="1" required placeholder="e.g. 1200" />
+    <div class="nudge" id="nudge">That's under half of list. You can still send it — offers closer to list simply get answered first.</div>
+
+    <label for="name">Your name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required />
+
+    <label for="contact">Email or phone</label>
+    <input id="contact" name="contact" type="text" autocomplete="email" required placeholder="Where the reply should go" />
+
+    <label for="zip">ZIP code (for shipping)</label>
+    <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Shipping is separate unless agreed otherwise" />
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Timeline, questions, where the piece would live — anything that helps."></textarea>
+
+    <button type="submit">Send my offer</button>
+    <p class="hint">Sending an offer is not a purchase and does not hold the piece. The artist may accept, counter, or decline.</p>
+  </form>
+
+  <a class="back" href="/#shop">← Back to the pieces</a>
+  <p id="egg" aria-live="polite"></p>
+  <p class="fine">TwistedGenius — custom functional art, Celeste, Texas. Easter egg, in the fine print where it belongs: tap the TwistedGenius wordmark five times and the dragon approves your taste.</p>
+</main>
+<script>
+(function(){
+  var sel=document.getElementById('piece'), offer=document.getElementById('offer'),
+      nudge=document.getElementById('nudge'), nameEl=document.getElementById('pieceName'),
+      listEl=document.getElementById('pieceList');
+  function money(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function sync(){
+    var o=sel.options[sel.selectedIndex], price=o?Number(o.dataset.price||0):0;
+    if(o&&o.value){nameEl.textContent=o.value;listEl.textContent=price>0?('List price '+money(price)):'Price by offer';}
+    else{nameEl.textContent='Pick a piece below';listEl.textContent='';}
+    var v=Number(offer.value||0);
+    nudge.style.display=(price>0&&v>0&&v<price/2)?'block':'none';
+  }
+  var key=new URLSearchParams(location.search).get('piece');
+  if(key){for(var i=0;i<sel.options.length;i++){if(sel.options[i].dataset.key===key){sel.selectedIndex=i;break;}}}
+  sel.addEventListener('change',sync); offer.addEventListener('input',sync); sync();
+  var taps=0;
+  document.getElementById('wordmark').addEventListener('click',function(e){
+    taps++; if(taps>=5){e.preventDefault();document.getElementById('egg').textContent='🐉 The dragon approves your taste.';taps=0;}
+  });
+})();
+</script>
+</body>
+</html>
